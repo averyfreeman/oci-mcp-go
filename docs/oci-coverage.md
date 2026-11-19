@@ -1,0 +1,345 @@
+# OCI Go SDK coverage
+
+SDK version: `v65.131.0`
+
+Regenerate and check these files from the Go module root with `go run ./cmd/oci-inventory`; the command reads `internal/server/supported.txt`.
+
+Total operations: **8383**
+
+## Service matrix
+
+| Area | Operations | Read | Write | Unknown | Supported | Deferred | Excluded |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| aIServiceDocument | 27 | 10 | 17 | 0 | 0 | 27 | 0 |
+| aIServiceLanguage | 44 | 14 | 30 | 0 | 0 | 44 | 0 |
+| aIServiceSpeech | 19 | 7 | 12 | 0 | 0 | 19 | 0 |
+| aIServiceVision | 54 | 19 | 35 | 0 | 0 | 54 | 0 |
+| accessGovernanceCP | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| accessRequests | 10 | 5 | 5 | 0 | 0 | 10 | 0 |
+| account | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| addressRuleService | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| addressService | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| administratorArtifact | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| administratorPublisher | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| aiDataPlatform | 12 | 6 | 6 | 0 | 0 | 12 | 0 |
+| analytics | 29 | 9 | 20 | 0 | 0 | 29 | 0 |
+| announcement | 5 | 4 | 1 | 0 | 0 | 5 | 0 |
+| announcementSubscription | 9 | 2 | 7 | 0 | 0 | 9 | 0 |
+| announcementsPreferences | 4 | 2 | 2 | 0 | 0 | 4 | 0 |
+| apiGateway | 27 | 10 | 17 | 0 | 0 | 27 | 0 |
+| apiMetadata | 3 | 3 | 0 | 0 | 0 | 3 | 0 |
+| apiPlatform | 10 | 6 | 4 | 0 | 0 | 10 | 0 |
+| apmDomain | 14 | 8 | 6 | 0 | 0 | 14 | 0 |
+| apmSynthetic | 28 | 12 | 16 | 0 | 0 | 28 | 0 |
+| applicationDependencyManagement | 37 | 17 | 20 | 0 | 0 | 37 | 0 |
+| appmgmtControl | 8 | 6 | 2 | 0 | 0 | 8 | 0 |
+| artifacts | 33 | 12 | 21 | 0 | 0 | 33 | 0 |
+| attachment | 5 | 3 | 2 | 0 | 0 | 5 | 0 |
+| attributes | 8 | 1 | 7 | 0 | 0 | 8 | 0 |
+| audit | 3 | 2 | 1 | 0 | 0 | 3 | 0 |
+| autoScaling | 11 | 4 | 7 | 0 | 0 | 11 | 0 |
+| baseinfra | 41 | 17 | 24 | 0 | 0 | 41 | 0 |
+| bastion | 15 | 8 | 7 | 0 | 0 | 15 | 0 |
+| batchComputing | 44 | 18 | 26 | 0 | 0 | 44 | 0 |
+| bds | 111 | 34 | 77 | 0 | 0 | 110 | 1 |
+| billingSchedule | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| blockchainPlatform | 27 | 11 | 16 | 0 | 0 | 27 | 0 |
+| blockstorage | 60 | 24 | 36 | 0 | 1 | 59 | 0 |
+| blueGreenDeployments | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| budget | 10 | 4 | 6 | 0 | 0 | 10 | 0 |
+| byol | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| byolAllocation | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| capacityManagement | 32 | 16 | 16 | 0 | 0 | 32 | 0 |
+| ccdCommitments | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| ccdOffers | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| certificates | 5 | 5 | 0 | 0 | 0 | 5 | 0 |
+| certificatesManagement | 32 | 12 | 20 | 0 | 0 | 32 | 0 |
+| channels | 9 | 3 | 6 | 0 | 0 | 9 | 0 |
+| cloudGuard | 155 | 80 | 75 | 0 | 0 | 155 | 0 |
+| cluster | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| clusterPlacementGroupsCP | 13 | 6 | 7 | 0 | 0 | 13 | 0 |
+| commitment | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| common | 5 | 4 | 1 | 0 | 0 | 5 | 0 |
+| compute | 129 | 63 | 66 | 0 | 9 | 120 | 0 |
+| computeCloudAtCustomer | 12 | 4 | 8 | 0 | 0 | 12 | 0 |
+| computeInstanceAgent | 6 | 4 | 2 | 0 | 0 | 5 | 1 |
+| computeManagement | 33 | 10 | 23 | 0 | 0 | 33 | 0 |
+| computedUsage | 6 | 6 | 0 | 0 | 0 | 6 | 0 |
+| config | 19 | 6 | 13 | 0 | 0 | 19 | 0 |
+| connectorPlugins | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| containerEngine | 50 | 23 | 27 | 0 | 3 | 47 | 0 |
+| containerInstance | 18 | 9 | 9 | 0 | 0 | 18 | 0 |
+| containerRegistry | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| costAd | 32 | 14 | 18 | 0 | 0 | 32 | 0 |
+| dashboard | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| dashboardGroup | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| dashxApis | 18 | 9 | 9 | 0 | 0 | 18 | 0 |
+| dataCatalog | 149 | 54 | 95 | 0 | 0 | 149 | 0 |
+| dataFlow | 45 | 18 | 27 | 0 | 0 | 45 | 0 |
+| dataIntegration | 163 | 80 | 83 | 0 | 0 | 163 | 0 |
+| dataLabeling | 15 | 9 | 6 | 0 | 0 | 15 | 0 |
+| dataLabelingManagement | 17 | 7 | 10 | 0 | 0 | 17 | 0 |
+| dataSafe | 435 | 188 | 247 | 0 | 0 | 435 | 0 |
+| dataScience | 178 | 67 | 111 | 0 | 0 | 178 | 0 |
+| database | 481 | 181 | 300 | 0 | 2 | 479 | 0 |
+| databaseMigration | 74 | 36 | 38 | 0 | 0 | 74 | 0 |
+| databaseRecovery | 32 | 12 | 20 | 0 | 0 | 32 | 0 |
+| databaseTools | 67 | 21 | 46 | 0 | 0 | 67 | 0 |
+| databaseToolsRuntime | 44 | 22 | 22 | 0 | 0 | 44 | 0 |
+| dataplane | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
+| datastore | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| datastoreCluster | 12 | 2 | 10 | 0 | 0 | 12 | 0 |
+| dbBackups | 10 | 2 | 8 | 0 | 0 | 10 | 0 |
+| dbLifeCycleManagement | 14 | 13 | 1 | 0 | 0 | 14 | 0 |
+| dbManagement | 304 | 158 | 146 | 0 | 0 | 304 | 0 |
+| dbMulticloudAwsProvider | 22 | 6 | 16 | 0 | 0 | 22 | 0 |
+| dbMulticloudGCPProvider | 17 | 6 | 11 | 0 | 0 | 17 | 0 |
+| dbSystem | 21 | 6 | 15 | 0 | 0 | 21 | 0 |
+| delegateAccessControl | 26 | 14 | 12 | 0 | 0 | 26 | 0 |
+| demandSignal | 13 | 6 | 7 | 0 | 0 | 13 | 0 |
+| deployment | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| desktopService | 21 | 10 | 11 | 0 | 0 | 21 | 0 |
+| devops | 139 | 65 | 74 | 0 | 0 | 139 | 0 |
+| diagnosability | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| diagnosis | 14 | 6 | 8 | 0 | 0 | 14 | 0 |
+| disasterRecovery | 36 | 12 | 24 | 0 | 0 | 36 | 0 |
+| discovery | 15 | 5 | 10 | 0 | 0 | 15 | 0 |
+| distributedAutonomousDbService | 24 | 4 | 20 | 0 | 0 | 24 | 0 |
+| distributedDbPrivateEndpointService | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| distributedDbService | 22 | 4 | 18 | 0 | 0 | 22 | 0 |
+| distributedDbWorkRequestService | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| dns | 54 | 19 | 35 | 0 | 0 | 54 | 0 |
+| domain | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| domainGovernance | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| dynamicSet | 12 | 3 | 9 | 0 | 0 | 12 | 0 |
+| ekm | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| emWarehouse | 13 | 8 | 5 | 0 | 0 | 13 | 0 |
+| email | 48 | 18 | 30 | 0 | 0 | 48 | 0 |
+| emailDP | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
+| enrichmentJob | 4 | 2 | 2 | 0 | 0 | 4 | 0 |
+| esxiHost | 9 | 2 | 7 | 0 | 0 | 9 | 0 |
+| event | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| events | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| fileStorage | 74 | 20 | 54 | 0 | 0 | 74 | 0 |
+| fleetAppsManagement | 33 | 15 | 18 | 0 | 0 | 33 | 0 |
+| fleetAppsManagementAdmin | 27 | 11 | 16 | 0 | 0 | 27 | 0 |
+| fleetAppsManagementCatalog | 9 | 3 | 6 | 0 | 0 | 9 | 0 |
+| fleetAppsManagementMaintenanceWindow | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| fleetAppsManagementOperations | 35 | 23 | 12 | 0 | 0 | 35 | 0 |
+| fleetAppsManagementProvision | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| fleetAppsManagementRunbooks | 30 | 10 | 20 | 0 | 0 | 30 | 0 |
+| fleetAppsManagementWorkRequest | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| fleetSoftwareUpdate | 52 | 22 | 30 | 0 | 0 | 52 | 0 |
+| functionsInvoke | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| functionsManagement | 20 | 13 | 7 | 0 | 2 | 18 | 0 |
+| fusionApplications | 74 | 33 | 41 | 0 | 0 | 74 | 0 |
+| gateway | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| generateSql | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| generativeAi | 103 | 41 | 62 | 0 | 0 | 103 | 0 |
+| generativeAiAgent | 44 | 19 | 25 | 0 | 0 | 44 | 0 |
+| generativeAiAgentRuntime | 6 | 1 | 5 | 0 | 0 | 6 | 0 |
+| generativeAiInference | 7 | 1 | 6 | 0 | 0 | 7 | 0 |
+| generativeAiSandbox | 23 | 9 | 14 | 0 | 0 | 22 | 1 |
+| genericArtifactsContent | 3 | 2 | 1 | 0 | 0 | 3 | 0 |
+| goldenGate | 98 | 36 | 62 | 0 | 0 | 98 | 0 |
+| governance | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
+| governanceRule | 15 | 8 | 7 | 0 | 0 | 15 | 0 |
+| guardedDataPipeline | 14 | 6 | 8 | 0 | 0 | 14 | 0 |
+| healthChecks | 17 | 7 | 10 | 0 | 0 | 17 | 0 |
+| identity | 144 | 59 | 85 | 0 | 3 | 141 | 0 |
+| identityDomains | 330 | 119 | 211 | 0 | 0 | 329 | 1 |
+| incident | 7 | 4 | 3 | 0 | 0 | 7 | 0 |
+| instance | 22 | 12 | 10 | 0 | 0 | 22 | 0 |
+| integrationInstance | 23 | 6 | 17 | 0 | 0 | 23 | 0 |
+| internalDemandSignal | 12 | 8 | 4 | 0 | 0 | 12 | 0 |
+| inventory | 16 | 6 | 10 | 0 | 0 | 16 | 0 |
+| invoiceService | 5 | 3 | 2 | 0 | 0 | 5 | 0 |
+| invoiceSummary | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| iot | 52 | 21 | 31 | 0 | 0 | 51 | 1 |
+| javaDownload | 25 | 14 | 11 | 0 | 0 | 25 | 0 |
+| javaManagementService | 91 | 55 | 36 | 0 | 0 | 91 | 0 |
+| jmsUtils | 18 | 11 | 7 | 0 | 0 | 18 | 0 |
+| kafkaCluster | 29 | 14 | 15 | 0 | 0 | 29 | 0 |
+| kmsCrypto | 6 | 0 | 6 | 0 | 0 | 6 | 0 |
+| kmsHsmCluster | 16 | 5 | 11 | 0 | 0 | 16 | 0 |
+| kmsManagement | 21 | 6 | 15 | 0 | 1 | 20 | 0 |
+| kmsVault | 15 | 4 | 11 | 0 | 2 | 13 | 0 |
+| licenseManager | 18 | 10 | 8 | 0 | 0 | 18 | 0 |
+| lifecycleEnvironment | 13 | 5 | 8 | 0 | 0 | 13 | 0 |
+| limits | 4 | 4 | 0 | 0 | 0 | 4 | 0 |
+| limitsIncrease | 11 | 5 | 6 | 0 | 0 | 11 | 0 |
+| link | 4 | 3 | 1 | 0 | 0 | 4 | 0 |
+| linkFeatures | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| loadBalancer | 61 | 28 | 33 | 0 | 1 | 60 | 0 |
+| lockbox | 24 | 12 | 12 | 0 | 0 | 24 | 0 |
+| logAnalytics | 200 | 95 | 105 | 0 | 0 | 200 | 0 |
+| logSearch | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| logging | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| loggingManagement | 30 | 13 | 17 | 0 | 0 | 30 | 0 |
+| lustreFileStorage | 26 | 12 | 14 | 0 | 0 | 26 | 0 |
+| macDevice | 3 | 2 | 1 | 0 | 0 | 3 | 0 |
+| macOrder | 11 | 6 | 5 | 0 | 0 | 11 | 0 |
+| managedInstance | 37 | 13 | 24 | 0 | 0 | 37 | 0 |
+| managedInstanceGroup | 28 | 8 | 20 | 0 | 0 | 28 | 0 |
+| managedMySqlDatabases | 15 | 14 | 1 | 0 | 0 | 15 | 0 |
+| management | 59 | 20 | 39 | 0 | 0 | 59 | 0 |
+| managementAgent | 34 | 20 | 14 | 0 | 0 | 34 | 0 |
+| managementAppliance | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| managementStation | 10 | 3 | 7 | 0 | 0 | 10 | 0 |
+| marketplace | 32 | 22 | 10 | 0 | 0 | 32 | 0 |
+| marketplaceAdministrator | 17 | 15 | 2 | 0 | 0 | 17 | 0 |
+| marketplacePublisher | 92 | 44 | 48 | 0 | 0 | 92 | 0 |
+| mediaServices | 60 | 18 | 42 | 0 | 0 | 60 | 0 |
+| mediaStream | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| metadata | 3 | 3 | 0 | 0 | 0 | 3 | 0 |
+| migration | 43 | 17 | 26 | 0 | 0 | 43 | 0 |
+| modelDeployment | 2 | 0 | 2 | 0 | 0 | 2 | 0 |
+| monitoredRegion | 4 | 2 | 2 | 0 | 0 | 4 | 0 |
+| monitoring | 18 | 8 | 10 | 0 | 3 | 15 | 0 |
+| multiCloudResourceDiscovery | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| multiCloudsMetadata | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| multicloudAlerts | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| multicloudPolicies | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| multicloudResources | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| multicloudsubscriptions | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| mysqlaas | 7 | 4 | 3 | 0 | 0 | 7 | 0 |
+| networkFirewall | 93 | 33 | 60 | 0 | 0 | 93 | 0 |
+| networkLoadBalancer | 35 | 20 | 15 | 0 | 1 | 34 | 0 |
+| nosql | 27 | 13 | 14 | 0 | 0 | 27 | 0 |
+| notificationControlPlane | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| notificationDataPlane | 10 | 4 | 6 | 0 | 0 | 10 | 0 |
+| objectStorage | 56 | 25 | 31 | 0 | 7 | 49 | 0 |
+| ocbAgentSvc | 23 | 8 | 15 | 0 | 0 | 23 | 0 |
+| occDemandSignal | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| occMetricAlarm | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| occMetrics | 3 | 2 | 1 | 0 | 0 | 3 | 0 |
+| oceInstance | 10 | 6 | 4 | 0 | 0 | 10 | 0 |
+| ociCacheBackup | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| ociCacheConfigSet | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| ociCacheDefaultConfigSet | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| ociCacheEngineOptions | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| ociCacheUser | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| oda | 17 | 8 | 9 | 0 | 0 | 17 | 0 |
+| odapackage | 7 | 4 | 3 | 0 | 0 | 7 | 0 |
+| offer | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| offerQuote | 9 | 3 | 6 | 0 | 0 | 9 | 0 |
+| omhubNetworkAnchor | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| omhubResourceAnchor | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| onboarding | 14 | 4 | 10 | 0 | 0 | 14 | 0 |
+| opaInstance | 13 | 6 | 7 | 0 | 0 | 13 | 0 |
+| opensearchCluster | 17 | 8 | 9 | 0 | 0 | 17 | 0 |
+| opensearchClusterBackup | 4 | 2 | 2 | 0 | 0 | 4 | 0 |
+| opensearchClusterPipeline | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| operationsInsights | 198 | 112 | 86 | 0 | 0 | 198 | 0 |
+| operatorActions | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| operatorControl | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| operatorControlAssignment | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| optimizer | 26 | 18 | 8 | 0 | 0 | 26 | 0 |
+| oracleDBAzureBlobContainer | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| oracleDBAzureBlobMount | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| oracleDBAzureConnector | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| oracleDbAzureKey | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| oracleDbAzureVault | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| oracleDbAzureVaultAssociation | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| orders | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| organization | 10 | 4 | 6 | 0 | 0 | 10 | 0 |
+| organizationSubscription | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| partnerIntegeration | 9 | 3 | 6 | 0 | 0 | 9 | 0 |
+| perfhub | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| plugin | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| pluginconfig | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| postgresql | 43 | 18 | 25 | 0 | 0 | 43 | 0 |
+| privateServiceAccess | 12 | 7 | 5 | 0 | 0 | 12 | 0 |
+| privilegedApiControl | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| privilegedApiRequests | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| privilegedApiWorkRequest | 5 | 4 | 1 | 0 | 0 | 5 | 0 |
+| product | 3 | 2 | 1 | 0 | 0 | 3 | 0 |
+| productAdmin | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| productInternal | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| query | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| queue | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| queueAdmin | 16 | 8 | 8 | 0 | 0 | 16 | 0 |
+| quotas | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| quoteAttachment | 5 | 3 | 2 | 0 | 0 | 5 | 0 |
+| ratecard | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| recipientInvitation | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| redirect | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| redisCluster | 18 | 7 | 11 | 0 | 0 | 18 | 0 |
+| redisIdentity | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| replicas | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| reportingManagedInstance | 3 | 3 | 0 | 0 | 0 | 3 | 0 |
+| resourceAnalyticsInstance | 13 | 6 | 7 | 0 | 0 | 13 | 0 |
+| resourceManager | 54 | 33 | 21 | 0 | 0 | 54 | 0 |
+| resourceSearch | 3 | 3 | 0 | 0 | 2 | 1 | 0 |
+| resources | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| rewards | 6 | 4 | 2 | 0 | 0 | 6 | 0 |
+| roverBundle | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| roverCluster | 8 | 3 | 5 | 0 | 0 | 8 | 0 |
+| roverEntitlement | 6 | 2 | 4 | 0 | 0 | 6 | 0 |
+| roverNode | 15 | 5 | 10 | 0 | 0 | 15 | 0 |
+| schedule | 14 | 7 | 7 | 0 | 0 | 14 | 0 |
+| scheduledJob | 7 | 2 | 5 | 0 | 0 | 7 | 0 |
+| scheduledQuery | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| sddc | 17 | 5 | 12 | 0 | 0 | 17 | 0 |
+| secrets | 3 | 2 | 1 | 0 | 0 | 1 | 2 |
+| securityAttribute | 18 | 8 | 10 | 0 | 0 | 18 | 0 |
+| senderInvitation | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| service | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| serviceCatalog | 28 | 17 | 11 | 0 | 0 | 28 | 0 |
+| serviceConnector | 12 | 6 | 6 | 0 | 0 | 12 | 0 |
+| serviceManagerProxy | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| shape | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| softwareSource | 34 | 19 | 15 | 0 | 0 | 34 | 0 |
+| sqlTuning | 17 | 7 | 10 | 0 | 0 | 17 | 0 |
+| stack | 13 | 6 | 7 | 0 | 0 | 13 | 0 |
+| stackMonitoring | 87 | 28 | 59 | 0 | 0 | 87 | 0 |
+| stream | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| streamAdmin | 22 | 10 | 12 | 0 | 0 | 22 | 0 |
+| subscribedService | 2 | 2 | 0 | 0 | 0 | 2 | 0 |
+| subscribers | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| subscription | 28 | 20 | 8 | 0 | 0 | 28 | 0 |
+| subscriptionService | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| tenancyAttachment | 5 | 2 | 3 | 0 | 0 | 5 | 0 |
+| threatintel | 5 | 4 | 1 | 0 | 0 | 5 | 0 |
+| trace | 5 | 5 | 0 | 0 | 0 | 5 | 0 |
+| usagePlans | 8 | 2 | 6 | 0 | 0 | 8 | 0 |
+| usageapi | 33 | 16 | 17 | 0 | 0 | 33 | 0 |
+| usagelimits | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+| vaults | 13 | 4 | 9 | 0 | 0 | 13 | 0 |
+| vbInstance | 14 | 6 | 8 | 0 | 0 | 14 | 0 |
+| vbsInstance | 10 | 6 | 4 | 0 | 0 | 10 | 0 |
+| virtualNetwork | 284 | 107 | 177 | 0 | 19 | 265 | 0 |
+| vnMonitoring | 12 | 7 | 5 | 0 | 0 | 12 | 0 |
+| vulnerabilityScanning | 58 | 30 | 28 | 0 | 0 | 58 | 0 |
+| waa | 13 | 4 | 9 | 0 | 0 | 13 | 0 |
+| waas | 66 | 32 | 34 | 0 | 0 | 66 | 0 |
+| waf | 24 | 12 | 12 | 0 | 0 | 24 | 0 |
+| weblogicManagementService | 41 | 27 | 14 | 0 | 0 | 41 | 0 |
+| weblogicManagementServiceConfiguration | 2 | 1 | 1 | 0 | 0 | 2 | 0 |
+| workRequest | 35 | 32 | 3 | 0 | 1 | 34 | 0 |
+| workRequestManagement | 5 | 4 | 1 | 0 | 0 | 5 | 0 |
+| workRequests | 15 | 12 | 3 | 0 | 0 | 15 | 0 |
+| zpr | 15 | 11 | 4 | 0 | 0 | 15 | 0 |
+
+## Functional area matrix
+
+| Functional area | SDK package/client pairs | Operations | Read | Write | Unknown | Supported | Deferred | Excluded |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| compute/capacity | 32 | 518 | 228 | 290 | 0 | 9 | 508 | 1 |
+| containers/serverless/delivery | 20 | 498 | 233 | 265 | 0 | 5 | 493 | 0 |
+| cost/accounts/marketplace | 45 | 392 | 222 | 170 | 0 | 0 | 392 | 0 |
+| data/integration/AI/specialized | 69 | 1779 | 711 | 1068 | 0 | 0 | 1776 | 3 |
+| database/recovery | 43 | 1509 | 630 | 879 | 0 | 2 | 1507 | 0 |
+| networking/edge | 21 | 768 | 322 | 446 | 0 | 21 | 747 | 0 |
+| observability/operations | 43 | 1097 | 535 | 562 | 0 | 4 | 1093 | 0 |
+| security/key management | 16 | 848 | 379 | 469 | 0 | 3 | 843 | 2 |
+| storage | 5 | 227 | 87 | 140 | 0 | 8 | 219 | 0 |
+| tenancy/IAM/governance/discovery | 35 | 747 | 331 | 416 | 0 | 5 | 741 | 1 |
+
+## Catalog details
+
+Functional areas use an explicit map for all 174 SDK packages, with client-specific overrides where one package spans domains. Summary counts are distinct package/client pairs.
+
+The complete searchable catalog is in `oci-coverage.json`, including each operation's source evidence, class evidence, and status reason. Class defaults from the literal SDK HTTP verb: `GET` and `HEAD` are read; `POST`, `PUT`, `PATCH`, and `DELETE` are write; other or missing verbs are unknown. Three reviewed POST query operations are classified read, with operation-specific evidence in `class_evidence`. Area and path come from SDK source literals.
+
+Search the full catalog in `oci-coverage.json` with `jq '.operations[] | select(.id == "core.ComputeClient.ListInstances")'`.

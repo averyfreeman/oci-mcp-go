@@ -1,0 +1,62 @@
+name: Go CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Check formatting
+        working-directory: go
+        run: |
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then
+            printf '%s\n' "$files"
+            exit 1
+          fi
+
+      - name: Validate plugin package and skills
+        run: |
+          python3 packaging/oci-mcp-go/sync_skills.py --check
+          python3 packaging/oci-mcp-go/validate.py
+
+      - name: Check OCI SDK coverage drift
+        working-directory: go
+        run: go run ./cmd/oci-inventory -check
+
+      - name: Test Go module
+        working-directory: go
+        run: go test ./...
+
+      - name: Test Go module with race detector
+        working-directory: go
+        run: go test -race ./...
+
+      - name: Vet Go module
+        working-directory: go
+        run: go vet ./...
+
+      - name: Scan Go dependencies and standard library
+        working-directory: go
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+
+      - name: Build server
+        working-directory: go
+        run: go build ./cmd/oci-mcp-go

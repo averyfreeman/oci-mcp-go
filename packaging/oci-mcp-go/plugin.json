@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "oci-mcp-go",
+  "version": "0.1.0",
+  "description": "Local OCI discovery and operator-approved change workflows.",
+  "author": {
+    "name": "Sarthak Pansare",
+    "url": "https://github.com/sarthak-pansare"
+  },
+  "repository": "https://github.com/sarthak-pansare/oci-mcp-server",
+  "license": "Apache-2.0",
+  "keywords": ["oci", "oracle-cloud", "mcp"]
+}

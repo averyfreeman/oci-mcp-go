@@ -15,6 +15,8 @@ Token-efficient by design: one-line tool descriptions, compact summaries, pagina
 
 ---
 
+The Go implementation is available alongside this Python server. It uses OCI Go SDK operations, progressive discovery, and typed, operator-approved changes. See the [local Go plugin installation guide](docs/oci-go-install.md) and the [supported OCI coverage matrix](docs/oci-coverage.md).
+
 ## What you can do
 
 ```text

@@ -1,0 +1,58 @@
+name: Go release build artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "go-v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - goos: linux
+            goarch: amd64
+          - goos: linux
+            goarch: arm64
+          - goos: darwin
+            goarch: amd64
+          - goos: darwin
+            goarch: arm64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Build portable plugin package
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          package_dir="$RUNNER_TEMP/oci-mcp-go-${GOOS}-${GOARCH}"
+          packaging/oci-mcp-go/package.sh "$GOOS" "$GOARCH" "$package_dir"
+          archive="$RUNNER_TEMP/oci-mcp-go-${GOOS}-${GOARCH}.tar.gz"
+          tar -czf "$archive" -C "$RUNNER_TEMP" "oci-mcp-go-${GOOS}-${GOARCH}"
+          (cd "$RUNNER_TEMP" && sha256sum "$(basename "$archive")" > "$(basename "$archive").sha256")
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: oci-mcp-go-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: |
+            ${{ runner.temp }}/oci-mcp-go-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz
+            ${{ runner.temp }}/oci-mcp-go-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 14

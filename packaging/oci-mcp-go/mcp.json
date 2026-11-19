@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "oci": {
+      "type": "stdio",
+      "command": "./bin/oci-mcp-go",
+      "args": [],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

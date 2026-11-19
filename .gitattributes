@@ -17,3 +17,7 @@ Dockerfile text eol=lf
 *.gif binary
 *.pem binary
 *.key binary
+
+# Generated OCI Go SDK catalog
+docs/oci-coverage.json linguist-generated=true
+docs/oci-coverage.md linguist-generated=true
