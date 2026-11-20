@@ -61,6 +61,16 @@ func TestSignAndClaimBindApprovalToScopeAndPreventReplay(t *testing.T) {
 	if _, err := store.Claim(context.Background(), plan.ID, "scope-a", signature+"x", publicKey); !errors.Is(err, ErrInvalidSignature) {
 		t.Errorf("Claim() with altered signature error = %v, want ErrInvalidSignature", err)
 	}
+	wrongPublicKey, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := store.Claim(context.Background(), plan.ID, "scope-a", signature, wrongPublicKey); !errors.Is(err, ErrInvalidSignature) {
+		t.Errorf("Claim() with wrong key error = %v, want ErrInvalidSignature", err)
+	}
+	if _, err := store.Claim(context.Background(), plan.ID, "scope-a", "not-a-signature", publicKey); !errors.Is(err, ErrInvalidSignature) {
+		t.Errorf("Claim() with malformed signature error = %v, want ErrInvalidSignature", err)
+	}
 
 	claimed, err := store.Claim(context.Background(), plan.ID, "scope-a", signature, publicKey)
 	if err != nil {

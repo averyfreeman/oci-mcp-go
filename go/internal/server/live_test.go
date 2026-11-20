@@ -31,7 +31,9 @@ func TestLiveDedicatedCompartment(t *testing.T) {
 	}
 	t.Setenv("OCI_PROFILE", readProfile)
 	t.Setenv("OCI_REGION", region)
-	operations := []string{"oci.Scope.Current", "core.ComputeClient.ListInstances", "core.VirtualNetworkClient.ListVcns", "core.VirtualNetworkClient.ListSubnets", "objectstorage.ObjectStorageClient.ListBuckets"}
+	readCatalog := NewRegistry(tenancy, region, []string{compartment})
+	registerReadClients(readCatalog, ociClients{}, nil)
+	operations := readCatalog.IDs()
 	cfg := Config{Tenancy: tenancy, Region: region, Compartments: []string{compartment}, Operations: operations}
 	var signingKey ed25519.PrivateKey
 	if write {
@@ -123,6 +125,195 @@ func TestLiveDedicatedCompartment(t *testing.T) {
 		if _, err := read(id, map[string]any{"compartmentId": compartment, "limit": 1}); err != nil {
 			t.Fatalf("%s: %v", id, err)
 		}
+	}
+	instances, err := read("core.ComputeClient.ListInstances", map[string]any{"compartmentId": compartment, "limit": 10})
+	if err != nil {
+		t.Fatalf("list test instances: %v", err)
+	}
+	instanceItems, _ := instances["items"].([]any)
+	if len(instanceItems) == 0 {
+		t.Log("instance detail chain skipped: dedicated compartment has no instances")
+	} else if first, ok := instanceItems[0].(map[string]any); ok {
+		instanceID, _ := first["id"].(string)
+		if instanceID != "" {
+			if _, err := read("core.ComputeClient.GetInstance", map[string]any{"compartmentId": compartment, "resourceId": instanceID}); err != nil {
+				t.Logf("read surface gap core.ComputeClient.GetInstance: %v", err)
+			}
+			attachments, err := read("core.ComputeClient.ListVnicAttachments", map[string]any{"compartmentId": compartment, "instanceId": instanceID, "limit": 10})
+			if err != nil {
+				t.Logf("read surface gap core.ComputeClient.ListVnicAttachments: %v", err)
+			} else if items, ok := attachments["items"].([]any); ok {
+				for _, item := range items {
+					attachment, ok := item.(map[string]any)
+					if !ok {
+						continue
+					}
+					vnicID, _ := attachment["vnicId"].(string)
+					if vnicID == "" {
+						continue
+					}
+					vnic, err := read("core.VirtualNetworkClient.GetVnic", map[string]any{"compartmentId": compartment, "resourceId": vnicID})
+					if err != nil {
+						t.Logf("read surface gap core.VirtualNetworkClient.GetVnic: %v", err)
+						continue
+					}
+					if publicIP, _ := vnic["publicIp"].(string); publicIP != "" {
+						t.Errorf("dedicated test instance VNIC has a public IP")
+					}
+					if subnetID, _ := vnic["subnetId"].(string); subnetID != "" {
+						subnet, err := read("core.VirtualNetworkClient.GetSubnet", map[string]any{"compartmentId": compartment, "resourceId": subnetID})
+						if err != nil {
+							t.Logf("read surface gap core.VirtualNetworkClient.GetSubnet: %v", err)
+						} else if privateOnly, _ := subnet["prohibitPublicIpOnVnic"].(bool); !privateOnly {
+							t.Errorf("dedicated test subnet does not prohibit public IPs")
+						}
+					}
+					break
+				}
+			}
+		}
+	}
+	readCases := []struct {
+		id   string
+		args map[string]any
+	}{
+		{"identity.IdentityClient.ListRegionSubscriptions", map[string]any{}},
+		{"identity.IdentityClient.ListAvailabilityDomains", map[string]any{"compartmentId": compartment}},
+		{"identity.IdentityClient.ListCompartments", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"core.ComputeClient.ListImages", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"core.ComputeClient.ListShapes", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"core.BlockstorageClient.ListVolumes", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"containerengine.ContainerEngineClient.ListClusters", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"database.DatabaseClient.ListAutonomousDatabases", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"database.DatabaseClient.ListDbSystems", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"functions.FunctionsManagementClient.ListApplications", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"keymanagement.KmsVaultClient.ListVaults", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"monitoring.MonitoringClient.ListAlarms", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"monitoring.MonitoringClient.ListMetrics", map[string]any{"compartmentId": compartment, "namespace": "oci_computeagent", "limit": 1}},
+		{"monitoring.MonitoringClient.SummarizeMetricsData", map[string]any{"compartmentId": compartment, "namespace": "oci_computeagent", "query": "CpuUtilization[1m].mean()", "start": time.Now().UTC().Add(-time.Hour).Format(time.RFC3339), "end": time.Now().UTC().Format(time.RFC3339)}},
+		{"loadbalancer.LoadBalancerClient.ListLoadBalancers", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"networkloadbalancer.NetworkLoadBalancerClient.ListNetworkLoadBalancers", map[string]any{"compartmentId": compartment, "limit": 1}},
+		{"objectstorage.ObjectStorageClient.GetNamespace", map[string]any{}},
+		{"resourcesearch.ResourceSearchClient.ListResourceTypes", map[string]any{"limit": 1}},
+		{"resourcesearch.ResourceSearchClient.SearchResources", map[string]any{"compartmentId": compartment, "limit": 1}},
+	}
+	for _, tc := range readCases {
+		result, err := read(tc.id, tc.args)
+		if err != nil {
+			t.Logf("read surface gap %s: %v", tc.id, err)
+			continue
+		}
+		t.Logf("read surface passed %s (result fields: %d)", tc.id, len(result))
+	}
+	if buckets, err := read("objectstorage.ObjectStorageClient.ListBuckets", map[string]any{"compartmentId": compartment, "limit": 20}); err != nil {
+		t.Logf("read surface gap objectstorage.ObjectStorageClient.ListBuckets: %v", err)
+	} else if items, ok := buckets["items"].([]any); ok {
+		found := false
+		for _, item := range items {
+			bucket, ok := item.(map[string]any)
+			if !ok {
+				continue
+			}
+			name, _ := bucket["name"].(string)
+			if name == "" {
+				continue
+			}
+			found = true
+			if _, err := read("objectstorage.ObjectStorageClient.ListObjects", map[string]any{"compartmentId": compartment, "bucket": name, "limit": 1}); err != nil {
+				t.Logf("read surface gap objectstorage.ObjectStorageClient.ListObjects: %v", err)
+			} else {
+				t.Log("read surface passed objectstorage.ObjectStorageClient.ListObjects")
+			}
+			break
+		}
+		if !found {
+			t.Log("ListObjects skipped: no accessible bucket is present in the test compartment")
+		}
+	}
+	if clusters, err := read("containerengine.ContainerEngineClient.ListClusters", map[string]any{"compartmentId": compartment, "limit": 20}); err == nil {
+		if items, ok := clusters["items"].([]any); ok {
+			found := false
+			for _, item := range items {
+				cluster, ok := item.(map[string]any)
+				if !ok {
+					continue
+				}
+				clusterID, _ := cluster["id"].(string)
+				if clusterID == "" {
+					continue
+				}
+				found = true
+				if _, err := read("containerengine.ContainerEngineClient.ListNodePools", map[string]any{"compartmentId": compartment, "clusterId": clusterID, "limit": 1}); err != nil {
+					t.Logf("read surface gap containerengine.ContainerEngineClient.ListNodePools: %v", err)
+				} else {
+					t.Log("read surface passed containerengine.ContainerEngineClient.ListNodePools")
+				}
+				break
+			}
+			if !found {
+				t.Log("ListNodePools skipped: no accessible OKE cluster is present in the test compartment")
+			}
+		}
+	} else {
+		t.Logf("read surface gap containerengine.ContainerEngineClient.ListClusters: %v", err)
+	}
+	if applications, err := read("functions.FunctionsManagementClient.ListApplications", map[string]any{"compartmentId": compartment, "limit": 20}); err == nil {
+		if items, ok := applications["items"].([]any); ok {
+			found := false
+			for _, item := range items {
+				application, ok := item.(map[string]any)
+				if !ok {
+					continue
+				}
+				applicationID, _ := application["id"].(string)
+				if applicationID == "" {
+					continue
+				}
+				found = true
+				if _, err := read("functions.FunctionsManagementClient.ListFunctions", map[string]any{"compartmentId": compartment, "resourceId": applicationID, "limit": 1}); err != nil {
+					t.Logf("read surface gap functions.FunctionsManagementClient.ListFunctions: %v", err)
+				} else {
+					t.Log("read surface passed functions.FunctionsManagementClient.ListFunctions")
+				}
+				break
+			}
+			if !found {
+				t.Log("ListFunctions skipped: no accessible Functions application is present in the test compartment")
+			}
+		}
+	} else {
+		t.Logf("read surface gap functions.FunctionsManagementClient.ListApplications: %v", err)
+	}
+	if vaults, err := read("keymanagement.KmsVaultClient.ListVaults", map[string]any{"compartmentId": compartment, "limit": 20}); err == nil {
+		if items, ok := vaults["items"].([]any); ok {
+			found := false
+			for _, item := range items {
+				vault, ok := item.(map[string]any)
+				if !ok {
+					continue
+				}
+				vaultID, _ := vault["id"].(string)
+				if vaultID == "" {
+					continue
+				}
+				found = true
+				if _, err := read("keymanagement.KmsVaultClient.GetVault", map[string]any{"compartmentId": compartment, "resourceId": vaultID}); err != nil {
+					t.Logf("read surface gap keymanagement.KmsVaultClient.GetVault: %v", err)
+					break
+				}
+				if _, err := read("keymanagement.KmsManagementClient.ListKeys", map[string]any{"compartmentId": compartment, "resourceId": vaultID, "limit": 1}); err != nil {
+					t.Logf("read surface gap keymanagement.KmsManagementClient.ListKeys: %v", err)
+				} else {
+					t.Log("read surface passed keymanagement.KmsManagementClient.ListKeys")
+				}
+				break
+			}
+			if !found {
+				t.Log("ListKeys skipped: no accessible KMS vault is present in the test compartment")
+			}
+		}
+	} else {
+		t.Logf("read surface gap keymanagement.KmsVaultClient.ListVaults: %v", err)
 	}
 	if !write {
 		return

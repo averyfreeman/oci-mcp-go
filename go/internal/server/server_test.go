@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -76,6 +77,36 @@ func (testSigner) Sign(*http.Request) error { return nil }
 func containsJSON(value any, fragment string) bool {
 	raw, _ := json.Marshal(value)
 	return json.Valid(raw) && strings.Contains(string(raw), fragment)
+}
+
+type sensitiveServiceError struct{}
+
+func (sensitiveServiceError) Error() string           { return "private-key-secret: diagnostic details" }
+func (sensitiveServiceError) GetHTTPStatusCode() int  { return http.StatusForbidden }
+func (sensitiveServiceError) GetMessage() string      { return "private-key-secret: diagnostic details" }
+func (sensitiveServiceError) GetCode() string         { return "NotAuthorizedOrNotFound" }
+func (sensitiveServiceError) GetOpcRequestID() string { return "test-request-id" }
+
+func TestOCIErrorRedactionAndWriteCertainty(t *testing.T) {
+	serviceErr := sensitiveServiceError{}
+	got := serviceError(serviceErr).Error()
+	for _, want := range []string{"403", "NotAuthorizedOrNotFound", "test-request-id"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("redacted service error %q does not contain %q", got, want)
+		}
+	}
+	if strings.Contains(got, "private-key-secret") || strings.Contains(got, "diagnostic details") {
+		t.Fatalf("service error leaked sensitive message: %q", got)
+	}
+	unknown := serviceError(errors.New("private-key-secret"))
+	if unknown.Error() != "OCI request could not be completed" {
+		t.Fatalf("unknown OCI error = %q", unknown)
+	}
+	wrapped := writeError(serviceErr)
+	var dispatch *dispatchError
+	if !errors.As(wrapped, &dispatch) || dispatch.uncertain {
+		t.Fatalf("4xx write error certainty = %+v, want known rejection", dispatch)
+	}
 }
 
 func TestScopedNetworkingDoesNotReturnInstanceMetadata(t *testing.T) {
